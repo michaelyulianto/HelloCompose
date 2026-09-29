@@ -28,6 +28,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -186,7 +187,7 @@ fun AppNavigation() {
                 }
             ) {
 
-                HomeScreen()
+                HomeScreenRoute()
             }
 
             // =========================
@@ -294,36 +295,14 @@ fun AppNavigation() {
 }
 
 @Composable
-fun HomeScreen() {
+fun HomeScreenRoute() {
+    val viewModel: HomeViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+    val uiState by viewModel.uiState.collectAsState()
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-
-        Text(
-            text = "Pertemuan 5",
-            style = MaterialTheme.typography.headlineLarge,
-            fontWeight = FontWeight.Bold
-        )
-
-        Text(
-            text = "Navigation",
-            style = MaterialTheme.typography.headlineSmall,
-            color = MaterialTheme.colorScheme.primary
-        )
-
-        Text(
-            text = "Aplikasi multi-screen menggunakan Jetpack Compose Navigation.",
-            modifier = Modifier.padding(top = 16.dp),
-            textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.bodyLarge
-        )
-    }
+    HomeScreen(
+        uiState = uiState,
+        onQueryChange = viewModel::onQueryChange
+    )
 }
 
 @Composable
@@ -415,60 +394,6 @@ fun PhotoCard(
                         .titleMedium
             )
         }
-    }
-}
-
-@Composable
-fun ProfileScreen() {
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-
-        Image(
-            painter = painterResource(
-                id = android.R.drawable.sym_def_app_icon
-            ),
-
-            contentDescription = "Profile",
-
-            modifier = Modifier
-                .size(120.dp)
-                .clip(CircleShape)
-        )
-
-        Text(
-            text = "Michael Yulianto Tamba",
-
-            style =
-                MaterialTheme
-                    .typography
-                    .headlineSmall,
-
-            fontWeight = FontWeight.Bold,
-
-            modifier =
-                Modifier.padding(top = 16.dp)
-        )
-
-        Text(
-            text = "01082240012",
-
-            style =
-                MaterialTheme
-                    .typography
-                    .bodyLarge,
-
-            color =
-                MaterialTheme
-                    .colorScheme
-                    .onSurfaceVariant
-        )
     }
 }
 
